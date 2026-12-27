@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="section_pinned">Pinned</string>
     <string name="section_apps">Applications</string>
     <string name="section_system">System &amp; inputs</string>
+    <string name="menu_pin">Pin</string>
+    <string name="menu_unpin">Unpin</string>
+    <string name="pin_full">Up to 5 pinned apps</string>
+    <string name="pin_added">Pinned</string>
+    <string name="pin_removed">Unpinned</string>
+    <string name="dock_title">All apps</string>
+    <string name="dock_empty">No apps installed</string>
+    <string name="dock_count">%1$d apps</string>
+    <string name="hint_move_around">Move</string>
 
     <string name="greet_morning">Good morning</string>
     <string name="greet_afternoon">Good afternoon</string>
@@ -16,6 +26,17 @@
     <string name="hint_theme">Change theme</string>
     <string name="hint_palette">Change palette</string>
     <string name="hint_back_apps">Back to apps</string>
+    <string name="hint_notifications">View notifications</string>
+    <string name="hint_open_settings">Open Settings</string>
+    <string name="hint_grant_access">Grant access</string>
+    <string name="notif_title">Notifications</string>
+    <string name="notif_empty_title">All caught up</string>
+    <string name="notif_empty_body">No pending notifications.</string>
+    <string name="notif_more">%1$d more</string>
+    <string name="notif_need_access">Allow notification access for TV Home to see them here.</string>
+    <string name="notif_access_action">Notification access</string>
+    <string name="notif_clear_all">Clear all</string>
+    <string name="hint_delete_one">Delete</string>
     <string name="hint_pick">Choose</string>
     <string name="hint_accept">Select</string>
     <string name="hint_close">Close</string>
