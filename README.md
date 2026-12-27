@@ -4,16 +4,18 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%20TV%2011%2B-3DDC84.svg)](#requirements)
-[![APK size](https://img.shields.io/badge/APK-35%20KB-brightgreen.svg)](#why-another-launcher)
+[![APK size](https://img.shields.io/badge/APK-50%20KB-brightgreen.svg)](#why-another-launcher)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-orange.svg)](#why-another-launcher)
 
 <p align="center">
-  <img src="docs/screenshots/light.png" width="100%" alt="TV Home, light theme">
+  <img src="docs/screenshots/dark.png" width="100%" alt="TV Home 2.0, dark theme with the default Sunset palette">
 </p>
 
 TV Home replaces the stock Android TV launcher with a single screen: your apps on
 top, Settings and TV inputs below, and nothing else. No recommendations, no
-"sponsored" rows, no banners, no telemetry.
+"sponsored" rows, no banners, no telemetry. Version 2.0 ("Aurora Glass") wraps it
+in frosted-glass cards and four Material You palettes over a generated aurora
+background.
 
 It is a single Activity written in plain Java, built only with framework views.
 
@@ -23,8 +25,8 @@ It is a single Activity written in plain Java, built only with framework views.
 
 | | TV Home | Stock Google TV launcher |
 |---|---|---|
-| APK size | **~35 KB** | ~15 MB |
-| Idle RAM | **~22 MB** | ~66 MB (measured on an onn. 4K) |
+| APK size | **~50 KB** | ~15 MB |
+| Idle RAM | **~34 MB** | ~66 MB (measured on an onn. 4K) |
 | Dependencies | **none** | AndroidX, Compose, Play Services… |
 | INTERNET permission | **no** | yes |
 | Ads / sponsored rows | **impossible** | yes |
@@ -36,26 +38,36 @@ ads or send telemetry even if it wanted to. The only permission it asks for is
 
 ## Features
 
-- **Light theme by default**, with a one-tap dark theme (sun/moon switch) that is
-  remembered across reboots.
+- **Aurora Glass look** — frosted-glass cards, pills and floating menu over a
+  palette-driven aurora background; no live blur, no wallpapers, no extra
+  libraries.
+- **Material You palettes** — 4 color schemes (Sunset, Mauve, Ocean, Forest) ×
+  dark/light, **dark Sunset by default**. With the top-right switch focused, press
+  **OK** to toggle light/dark and **◀ ▶** to change palette; both are remembered.
 - **Row 1** — every app with a TV (`LEANBACK_LAUNCHER`) entry, plus sideloaded
-  apps that only expose a regular launcher icon.
-- **Row 2** — Settings and the TV inputs reported by `TvInputManager`
-  (Composite, HDMI 1, HDMI 2…), always with a generic input icon because some
-  firmwares report blank or missing icons.
+  apps that only expose a regular launcher icon. Cards focus into an accent label
+  pill and the row scrolls only as far as needed (the next card peeks at the edge).
+- **Row 2** — Settings (shown right away) and the TV inputs reported by
+  `TvInputManager` (Composite, HDMI 1, HDMI 2…) as compact glass pills, always
+  with a generic input icon because some firmwares report blank or missing icons.
+  Inputs are queried 5 s after start, with retries, so slow TVs have time to load
+  the input module. HDMI sticks without a tuner (onn. 4K) report no inputs, so
+  there only Settings is shown.
 - **Reorder apps** from the TV: hold **OK** on a card, choose **Move**, use ◀ ▶,
   and press OK to drop. The order is saved.
 - **Long-press menu** with *Move* and *Info* (opens the system app page).
-- **Horizontal carousel** that scrolls only as far as needed.
 - **Live refresh** when an app is installed or uninstalled, without losing focus.
 - **Focus memory**: coming back from an app returns you to the same card.
-- **Clock and date** in the system's own format and locale.
+- **Clock block** — time-of-day greeting, large clock with a small AM/PM suffix and
+  the date, using the system's own format and locale.
+- **Contextual hint dock** with keycaps and labels for normal use, the theme
+  switch, the card menu and move mode.
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/light.png" width="49%" alt="Light theme">
-  <img src="docs/screenshots/dark.png" width="49%" alt="Dark theme">
+  <img src="docs/screenshots/dark.png" width="49%" alt="Dark theme, Sunset palette (default)">
+  <img src="docs/screenshots/light.png" width="49%" alt="Light theme, Sunset palette">
 </p>
 
 ## Requirements
@@ -70,7 +82,7 @@ ads or send telemetry even if it wanted to. The only permission it asks for is
 ## Download
 
 Grab the latest signed APK from the
-[**Releases page**](../../releases/latest) (`tv-home-x.y.apk`, ~35 KB).
+[**Releases page**](../../releases/latest) (`tv-home-2.0.apk`, ~50 KB).
 
 No Play Store account, no login, no extra downloads.
 
@@ -80,7 +92,7 @@ No Play Store account, no login, no extra downloads.
 
 ```bash
 adb connect <TV_IP>:5555        # or the wireless-debugging TLS port
-adb install -r tv-home-1.1.apk
+adb install -r tv-home-2.0.apk
 ```
 
 Then make it the Home app:
@@ -107,9 +119,9 @@ anything. To go back, pick the stock launcher again (or
 
 | Key | Action |
 |---|---|
-| ◀ ▶ | Move through the app row (scrolls automatically) |
+| ◀ ▶ | Move through the focused row (scrolls automatically); with the theme switch focused, change palette |
 | ▲ ▼ | Switch between the app row, the system row and the theme switch |
-| OK | Open the focused app / toggle the theme |
+| OK | Open the focused app; with the theme switch focused, toggle light/dark |
 | Hold OK | Card menu: **Move** / **Info** |
 | Home | Jump back to the first card |
 | Back | Does not leave the launcher; returns to the first card |
@@ -151,7 +163,7 @@ builds, but the release APK will be unsigned.
 │   ├── app/src/main/
 │   │   ├── AndroidManifest.xml
 │   │   ├── java/com/bumbu/tvhome/MainActivity.java
-│   │   └── res/                # drawables, backgrounds, theme
+│   │   └── res/                # vector icons, strings, theme
 │   └── README.md               # detailed design/tech notes
 ├── docs/screenshots/           # images used in this README
 ├── mockups/                    # HTML/CSS design mocks
@@ -159,8 +171,8 @@ builds, but the release APK will be unsigned.
 ```
 
 Everything UI-related lives in one file, `MainActivity.java`, including the
-palette, geometry and navigation. Sizes are in dp, measured against a 1280×720
-design.
+aurora background, palettes, geometry and navigation. Sizes are design pixels of
+a 1280×720 canvas, scaled to the real screen width.
 
 ## Notes
 

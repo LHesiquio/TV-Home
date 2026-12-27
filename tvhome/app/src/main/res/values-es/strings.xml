@@ -1,13 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hint_default">OK  Abrir        &#9664; &#9654;  Navegar        &#9650; &#9660;  Cambiar fila        Mantener OK  Opciones        &#8962;  Inicio</string>
-    <string name="hint_move">&#9664; &#9654;  Mover        OK  Soltar        Atr&#225;s  Cancelar</string>
-    <string name="hint_menu">&#9650; &#9660;  Elegir        OK  Aceptar        Atr&#225;s  Cerrar</string>
+    <string name="section_apps">Aplicaciones</string>
+    <string name="section_system">Sistema y entradas</string>
+
+    <string name="greet_morning">Buenos d&#237;as</string>
+    <string name="greet_afternoon">Buenas tardes</string>
+    <string name="greet_evening">Buenas noches</string>
+
+    <string name="hint_open">Abrir</string>
+    <string name="hint_navigate">Navegar</string>
+    <string name="hint_row">Cambiar fila</string>
+    <string name="hint_options">Opciones</string>
+    <string name="hint_home">Inicio</string>
+    <string name="key_hold_ok">Mantener OK</string>
+    <string name="hint_theme">Cambiar tema</string>
+    <string name="hint_palette">Cambiar paleta</string>
+    <string name="hint_back_apps">Volver a apps</string>
+    <string name="hint_pick">Elegir</string>
+    <string name="hint_accept">Seleccionar</string>
+    <string name="hint_close">Cerrar</string>
+    <string name="hint_move_action">Mover</string>
+    <string name="hint_drop">Soltar</string>
+    <string name="hint_cancel">Cancelar</string>
+    <string name="hint_back_key">Atr&#225;s</string>
 
     <string name="menu_move">Mover</string>
     <string name="menu_info">Informaci&#243;n</string>
     <string name="settings">Ajustes</string>
     <string name="input_fallback">Entrada</string>
+
+    <string name="palette_mauve">Malva</string>
+    <string name="palette_ocean">Oc&#233;ano</string>
+    <string name="palette_sunset">Atardecer</string>
+    <string name="palette_forest">Bosque</string>
+    <string name="palette_toast">Paleta %1$s</string>
+    <string name="theme_light">Tema claro</string>
+    <string name="theme_dark">Tema oscuro</string>
+    <string name="order_saved">Orden guardado</string>
 
     <string name="error_open_app">No se pudo abrir</string>
     <string name="error_open_info">No se pudo abrir la informaci&#243;n</string>

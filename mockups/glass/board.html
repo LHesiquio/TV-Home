@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Home · Aurora Glass · Tablero de prototipos</title>
+<style>
+  :root {
+    --bg: #07070C;
+    --text: #F3EFFF;
+    --muted: #A39DBB;
+    --dim: #746F8B;
+    --accent: #CFBCFF;
+    --line: rgba(255, 255, 255, .1);
+    --card: rgba(255, 255, 255, .035);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(780px 460px at 12% -8%, rgba(111, 75, 255, .22), transparent 70%),
+      radial-gradient(700px 420px at 88% -6%, rgba(255, 92, 168, .15), transparent 70%),
+      radial-gradient(760px 520px at 50% 108%, rgba(25, 196, 180, .12), transparent 70%);
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 1480px; margin: 0 auto;
+    padding: 44px clamp(20px, 4vw, 56px) 64px;
+  }
+
+  /* ------------------------------------------------------------ cabecera */
+  .head-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .orb {
+    width: 54px; height: 54px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    color: #2A1B4F;
+    background: linear-gradient(135deg, #CFBCFF 0%, #FFB59B 55%, #7FDBC8 100%);
+    box-shadow: 0 10px 30px rgba(207, 188, 255, .35), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  .orb svg { width: 28px; height: 28px; }
+  .kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 7px;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(34px, 4vw, 52px); line-height: 1; font-weight: 700; letter-spacing: -1.8px;
+    background: linear-gradient(100deg, #FFFFFF 8%, #D9CBFF 55%, #FFC2AA 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .open-main {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 46px; padding: 0 22px; border-radius: 999px;
+    background: linear-gradient(135deg, #CFBCFF, #B6A0FF);
+    color: #241743; font-size: 14.5px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 12px 30px rgba(160, 130, 255, .3), inset 0 1px 0 rgba(255, 255, 255, .5);
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+  }
+  .open-main:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(160, 130, 255, .42), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .open-main span { font-size: 18px; line-height: 1; }
+  .lede { max-width: 900px; margin: 22px 0 0; color: #B8B2CD; font-size: 16.5px; line-height: 1.55; }
+  .lede b { color: #EFEAFC; font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 13px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    font-size: 13px; font-weight: 600; color: #BDB7D2; letter-spacing: .1px;
+  }
+  .meta b { color: #F1ECFF; font-weight: 700; margin-right: 4px; }
+
+  /* ------------------------------------------------------------ tablero */
+  .board {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 30px; margin-top: 40px;
+  }
+  @media (max-width: 920px) { .board { grid-template-columns: 1fr; } }
+
+  .shot { min-width: 0; }
+  .shot-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; padding: 0 2px; }
+  .shot-num {
+    flex: none; width: 28px;
+    font-family: "Segoe UI Variable Display", "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: .6px; color: #8D86A8;
+  }
+  .shot-titles { flex: 1; min-width: 0; }
+  .shot-titles h2 { margin: 0; font-size: 17.5px; font-weight: 650; letter-spacing: -.1px; color: var(--text); }
+  .shot-titles p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+  .tag {
+    flex: none; display: inline-flex; align-items: center; height: 26px; padding: 0 11px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .6px;
+    text-transform: uppercase; color: #D9CDFF;
+    background: rgba(207, 188, 255, .1); border: 1px solid rgba(207, 188, 255, .22);
+    white-space: nowrap;
+  }
+
+  .frame {
+    display: block; position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px; overflow: hidden;
+    background: #0B0A16;
+    border: 1px solid rgba(255, 255, 255, .11);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+    cursor: pointer; text-decoration: none;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s ease, box-shadow .35s ease;
+  }
+  .frame iframe {
+    position: absolute; left: 0; top: 0;
+    width: 1280px; height: 720px; border: 0; display: block;
+    transform-origin: 0 0; pointer-events: none;
+    background: #0B0A16;
+  }
+  .frame::after {
+    content: "Abrir interactivo ↗";
+    position: absolute; right: 14px; bottom: 14px; z-index: 2;
+    display: inline-flex; align-items: center; height: 32px; padding: 0 13px;
+    border-radius: 999px;
+    background: rgba(10, 8, 20, .62); border: 1px solid rgba(255, 255, 255, .18);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    color: #F2EEFF; font-size: 12.5px; font-weight: 600;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .frame:hover {
+    transform: translateY(-4px);
+    border-color: rgba(207, 188, 255, .5);
+    box-shadow: 0 34px 84px rgba(0, 0, 0, .62), 0 0 0 1px rgba(207, 188, 255, .2), 0 20px 60px rgba(120, 90, 255, .18);
+  }
+  .frame:hover::after { opacity: 1; transform: none; }
+  .frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .foot {
+    margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+    color: #8B85A2; font-size: 13px; line-height: 1.5;
+  }
+  .foot code {
+    color: #CFC8E8; background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
+    border-radius: 6px; padding: 1px 6px;
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="head-top">
+      <div class="brand">
+        <span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2.5c.5 4.9 2.8 7.2 7.7 7.7v.2c-4.9.5-7.2 2.8-7.7 7.7h-.2c-.5-4.9-2.8-7.2-7.7-7.7v-.2c4.9-.5 7.2-2.8 7.7-7.7h.2z"/><path d="M19 15.2c.2 2.1 1.2 3.1 3.3 3.3v.1c-2.1.2-3.1 1.2-3.3 3.3h-.1c-.2-2.1-1.2-3.1-3.3-3.3v-.1c2.1-.2 3.1-1.2 3.3-3.3h.1z" opacity=".85"/></svg>
+        </span>
+        <div>
+          <div class="kicker">TV Home · Prototipo Material You</div>
+          <h1>Aurora Glass</h1>
+        </div>
+      </div>
+      <a class="open-main" href="index.html">Abrir prototipo interactivo <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="lede">
+      <b>Vidrio esmerilado</b> sobre un fondo aurora, <b>color dinámico Material You</b> (4 paletas),
+      foco en forma de píldora y menú contextual flotante. Mismo lienzo que la app
+      (<b>1280 × 720</b>), pensado para el mando.
+    </p>
+    <div class="meta">
+      <span><b>1280 × 720</b> 16:9</span>
+      <span><b>Atardecer</b> por defecto</span>
+      <span><b>4</b> paletas</span>
+      <span><b>Claro</b> / <b>Oscuro</b></span>
+      <span><b>Menú</b> contextual</span>
+      <span><b>Reordenar</b> apps</span>
+      <span>Haz clic en una pantalla para abrirla</span>
+    </div>
+  </header>
+
+  <main class="board">
+    <article class="shot">
+      <div class="shot-head">
+        <span class="shot-num">01</span>
+        <div class="shot-titles">
+          <h2>Inicio · Oscuro</h2>
+          <p>Paleta Atardecer (por defecto) · foco en YouTube</p>
+        </div>
+        <span class="tag">Por defecto</span>
+      </div>
+      <a class="frame" href="index.html?theme=dark&amp;palette=atardecer" target="_blank" rel="noopener" aria-label="Abrir Inicio oscuro con la paleta Atardecer">
+        <iframe src="index.html?embed=1&amp;theme=dark&amp;palette=atardecer" tabindex="-1" title="Inicio oscuro, paleta Atardecer"></iframe>
+      </a>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head">
+        <span class="shot-num">02</span>
+        <div class="shot-titles">
+          <h2>Inicio · Claro</h2>
+          <p>Paleta Atardecer · foco en YouTube</p>
+        </div>
+        <span class="tag">Claro</span>
+      </div>
+      <a class="frame" href="index.html?theme=light&amp;palette=atardecer" target="_blank" rel="noopener" aria-label="Abrir Inicio claro con la paleta Atardecer">
+        <iframe src="index.html?embed=1&amp;theme=light&amp;palette=atardecer" tabindex="-1" title="Inicio claro, paleta Atardecer"></iframe>
+      </a>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head">
+        <span class="shot-num">03</span>
+        <div class="shot-titles">
+          <h2>Océano · Oscuro</h2>
+          <p>Paleta azul y cian · foco en YouTube</p>
+        </div>
+        <span class="tag">Paleta</span>
+      </div>
+      <a class="frame" href="index.html?theme=dark&amp;palette=oceano" target="_blank" rel="noopener" aria-label="Abrir paleta Océano oscuro interactiva">
+        <iframe src="index.html?embed=1&amp;theme=dark&amp;palette=oceano" tabindex="-1" title="Océano oscuro"></iframe>
+      </a>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head">
+        <span class="shot-num">04</span>
+        <div class="shot-titles">
+          <h2>Malva · Claro</h2>
+          <p>Paleta Malva · foco en Disney+</p>
+        </div>
+        <span class="tag">Paleta</span>
+      </div>
+      <a class="frame" href="index.html?theme=light&amp;palette=malva&amp;focus=1" target="_blank" rel="noopener" aria-label="Abrir paleta Malva clara interactiva">
+        <iframe src="index.html?embed=1&amp;theme=light&amp;palette=malva&amp;focus=1" tabindex="-1" title="Malva claro"></iframe>
+      </a>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head">
+        <span class="shot-num">05</span>
+        <div class="shot-titles">
+          <h2>Menú contextual</h2>
+          <p>Mantener OK sobre una app · Mover / Información</p>
+        </div>
+        <span class="tag">Mantener OK</span>
+      </div>
+      <a class="frame" href="index.html?theme=dark&amp;palette=atardecer&amp;screen=menu&amp;focus=1" target="_blank" rel="noopener" aria-label="Abrir el menú contextual interactivo">
+        <iframe src="index.html?embed=1&amp;theme=dark&amp;palette=atardecer&amp;screen=menu&amp;focus=1" tabindex="-1" title="Menú contextual"></iframe>
+      </a>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head">
+        <span class="shot-num">06</span>
+        <div class="shot-titles">
+          <h2>Modo Mover</h2>
+          <p>◀ ▶ reordena en vivo · OK suelta · Atrás cancela</p>
+        </div>
+        <span class="tag">Reordenar</span>
+      </div>
+      <a class="frame" href="index.html?theme=dark&amp;palette=atardecer&amp;screen=move&amp;focus=2" target="_blank" rel="noopener" aria-label="Abrir el modo Mover interactivo">
+        <iframe src="index.html?embed=1&amp;theme=dark&amp;palette=atardecer&amp;screen=move&amp;focus=2" tabindex="-1" title="Modo Mover"></iframe>
+      </a>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>Abre <code>index.html</code> para navegar con <code>← → ↑ ↓</code>, <code>Enter</code>, <code>T</code> (tema) y <code>P</code> (paleta).</span>
+    <span>Los iconos son marcas de sus respectivos dueños; solo se muestran para el mockup.</span>
+  </footer>
+</div>
+
+<script>
+  const frames = [...document.querySelectorAll('.frame')];
+
+  function fitFrames() {
+    frames.forEach(frame => {
+      const iframe = frame.querySelector('iframe');
+      const s = frame.clientWidth / 1280;
+      iframe.style.transform = 'scale(' + s + ')';
+    });
+  }
+
+  window.addEventListener('resize', fitFrames);
+  window.addEventListener('load', fitFrames);
+  if (window.ResizeObserver) new ResizeObserver(fitFrames).observe(document.querySelector('.board'));
+  fitFrames();
+</script>
+</body>
+</html>
